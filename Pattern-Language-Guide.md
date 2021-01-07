@@ -4,15 +4,34 @@ The Pattern Language is ImHex custom built programming language used to create b
 This document is meant as an overview of all the features the Pattern Language has. 
 
 ## Table of Contents
+- [Comments](#comments)
 - [Built-in Types](#built-in-types)
 - [Variable Placements](#variable-placements)
 - [Arrays](#arrays)
 - [Structs](#structs)
+  - [Padding](#padding)
 - [Unions](#unions)
 - [Pointers](#pointers)
 - [Enums](#enums)
 - [Bitfields](#bitfields)
 - [Mathematical Expressions](#mathematical-expressions)
+
+## Comments
+
+Comments are a simple way to add documentation or instructions for other developers to your code or to remove parts of it temporarily. 
+There are two styles of comments available: Single line comments and multi line comments.
+
+Single line comments are started with `//` two forward slashes and will include everything after them until the next new line.
+Multi line comments are started with `/*` a forward slash followed by a star and will include everything after them until a `*/` star followed by a forward slash are found. Multiple multiline comments cannot be nested.
+
+```cpp
+/* This is a 
+   multi line
+   comment
+*/
+
+// This is a single line comment
+```
 
 ## Built-in Types
 
@@ -80,6 +99,21 @@ Header header @ 0x00;
 This code will create a new type named `Header` which again may be placed at any point in memory using the variable placement syntax. Multiple structs can also be nested to create more complex types all of which create a new branch node in the Pattern Data View.
 
 ![Struct](https://puu.sh/H4LSb/071a6aacf4.png)
+
+### Padding
+
+If padding between members is needed, it may be manually inserted using the `padding` keyword. 
+
+```cpp
+struct PaddedData {
+  u8 index;
+  padding[7];
+  u64 height;
+  u32 checksum;
+};
+```
+
+This will create a 7 byte gap between the `index` and `height` member which will not be displayed in the Pattern Data View
 
 ## Unions
 
@@ -240,3 +274,32 @@ Section sections[10] @ Offsets::SectionList;
 ```
 
 As seen above, this may be used to create arrays whose size depends on the value of other members and similar things.
+
+## Conditionals
+
+Sometimes structs may have different members depending on some condition. This is where `if`, `else` and `else if` statements come into play. 
+Inside structs and unions, these may be used to only evaluate certain members if some condition is met.
+```cpp
+enum Type : u8 {
+  Height,
+  PValue,
+  IValue,
+  DValue
+};
+
+struct Message {
+  Type type;
+
+  if (type == Type::Height) {
+    u8 index;
+    u32 height;
+  }
+  else if (type == PValue || type == IValue)
+    float value;
+  else if (type == DValue)
+    double value;
+};
+
+Message messages[10] @ 0x100;
+```
+
