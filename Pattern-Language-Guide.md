@@ -16,6 +16,8 @@ This document is meant as an overview of all the features the Pattern Language h
 - [Pointers](#pointers)
 - [Enums](#enums)
 - [Bitfields](#bitfields)
+- [Type Aliasing](#type-aliasing)
+- [Attributes](#attributes)
 - [Mathematical Expressions](#mathematical-expressions)
   - [Built-in Function calls](#built-in-function-calls)
 - [Conditionals](#conditionals)
@@ -252,6 +254,28 @@ using uint32_t = u32;
 using Header = ElfHeader;
 ```
 
+## Attributes
+
+Attributes are a way to change extra settings about variables. 
+
+```cpp
+<type> <variableName> [[attributeName("attributeValue")]];
+
+// Example
+struct Test {
+  u32 magic [[name("Header Magic")]];
+  u8 type [[comment("Test type")]];
+}
+```
+
+Available attributes are:
+- `[[name("New name")]]`
+  - Overrides the name of the variable displayed in the pattern data view
+- `[[color("FF00FFFF")]]`
+  - Overrides the color of the variable. The value is a RGBA8 color
+- `[[comment("Comment")]]`
+  - Adds a comment to a variable that appears as tooltip when hovered over it in the pattern data view
+
 ## Mathematical Expressions
 
 In any place where a numeric value is required, a mathematical expression can be inserted. This can be as easy as `1 + 1` but can get much more complex as well by accessing values within structs or enum constants. These expressions work the same as in basically every other language as well with the following operators being supported:
@@ -260,6 +284,7 @@ In any place where a numeric value is required, a mathematical expression can be
 - `a - b` : Subtraction
 - `a * b` : Multiplication
 - `a / b` : Division
+- `a % b` : Modulus
 - `a >> b` : Bit shift left
 - `a << b` : Bit shift right
 - `a & b` : Bitwise AND
@@ -275,6 +300,7 @@ In any place where a numeric value is required, a mathematical expression can be
 - `a || b` : Boolean OR
 - `a ^^ b` : Boolean XOR
 - `a ? b : c` : Ternary comparison
+- `$` : Current offset
 
 Additionally, variable names and the dot `.` operator may be used access the value of variables in these expressions.
 ```cpp
@@ -325,6 +351,12 @@ The following functions are currently supported:
 - `s(size * 8) readSigned(u64 address, u8 size)`
   - Reads `size` bytes at `address` and returns their signed value
   - Allowed sizes are 1, 2, 4, 8 and 16
+- `u64 addressof(string path)`
+  - Returns the address of a variable
+- `u64 nextAfter(string path)`
+  - Returns the address of the first byte after a variable
+- `u64 alignTo(u64 value, u64 alignment)`
+  - Returns `value` aligned to `alignment`
 
 ## Conditionals
 
