@@ -3,6 +3,9 @@
 The Pattern Language is ImHex custom built programming language used to create binary patterns/templates. These patterns are applied to a binary data in order to parse it and display the decoded values neatly in a tree-hierarchy. The syntax follows the the same style as other C-like languages and is therefore easy to read, understand, learn and use.
 This document is meant as an overview of all the features the Pattern Language has. 
 
+# THIS DOCUMENTATION IS OUTDATED AND ONLY KEPT FOR LEGACY REASONS
+Check out the new and much more complete Documentation over at https://imhex.werwolv.net/docs
+
 ## Table of Contents
 - [Comments](#comments)
 - [Built-in Types](#built-in-types)
