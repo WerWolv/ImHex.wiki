@@ -4,7 +4,7 @@ The Pattern Language is ImHex custom built programming language used to create b
 This document is meant as an overview of all the features the Pattern Language has. 
 
 # THIS DOCUMENTATION IS OUTDATED AND ONLY KEPT FOR LEGACY REASONS
-Check out the new and much more complete Documentation over at https://imhex.werwolv.net/docs/pattern_language/pattern_language.html
+Check out the new and much more complete Documentation over at https://imhex.werwolv.net/docs
 
 ## Table of Contents
 - [Comments](#comments)
